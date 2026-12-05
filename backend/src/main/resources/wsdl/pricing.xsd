@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://rentit.com/ws/pricing"
+           xmlns:tns="http://rentit.com/ws/pricing"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DaysType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AmountType">
+        <xs:restriction base="xs:double">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CalculatePricingRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="itemId" type="tns:IdType"/>
+                <xs:element name="startDate" type="xs:date"/>
+                <xs:element name="endDate" type="xs:date"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CalculatePricingResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="days" type="tns:DaysType"/>
+                <xs:element name="dailyPrice" type="tns:AmountType"/>
+                <xs:element name="subtotal" type="tns:AmountType"/>
+                <xs:element name="serviceFee" type="tns:AmountType"/>
+                <xs:element name="totalPrice" type="tns:AmountType"/>
+                <xs:element name="breakdown" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

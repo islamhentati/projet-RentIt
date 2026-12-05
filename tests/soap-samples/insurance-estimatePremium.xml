@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ins="http://rentit.com/ws/insurance">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ins:estimatePremium>
+         <declaredValue>450.0</declaredValue>
+         <days>3</days>
+         <level>STANDARD</level>
+      </ins:estimatePremium>
+   </soapenv:Body>
+</soapenv:Envelope>

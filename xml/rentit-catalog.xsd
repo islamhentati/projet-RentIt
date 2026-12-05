@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RentIt - Schéma XSD du catalogue (objets, catégories, locations, avis).
+  Ce schéma valide la STRUCTURE (éléments, ordre, cardinalités) et les VALEURS
+  (types, énumérations, bornes, motifs) ainsi que l'intégrité référentielle
+  (xs:key / xs:keyref / xs:unique), comme le fait la base MySQL avec ses clés.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Types simples (restrictions) ===================== -->
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:positiveInteger"/>
+    </xs:simpleType>
+
+    <xs:simpleType name="CurrencyType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="PriceType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:totalDigits value="12"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AmountType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:totalDigits value="12"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ItemStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="AVAILABLE"/>
+            <xs:enumeration value="UNAVAILABLE"/>
+            <xs:enumeration value="MAINTENANCE"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RentalStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="ACCEPTED"/>
+            <xs:enumeration value="REJECTED"/>
+            <xs:enumeration value="ACTIVE"/>
+            <xs:enumeration value="COMPLETED"/>
+            <xs:enumeration value="CANCELLED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DepositStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="HELD"/>
+            <xs:enumeration value="RELEASED"/>
+            <xs:enumeration value="RETAINED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RatingType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TitleType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="150"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NameType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="120"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="UrlType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="500"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ShortTextType">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="255"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CommentType">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Types complexes ===================== -->
+
+    <xs:complexType name="CategoryType">
+        <xs:sequence>
+            <xs:element name="name" type="NameType"/>
+            <xs:element name="description" type="ShortTextType" minOccurs="0"/>
+            <xs:element name="icon" type="NameType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ItemType">
+        <xs:sequence>
+            <xs:element name="title" type="TitleType"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="dailyPrice" type="PriceType"/>
+            <xs:element name="depositAmount" type="PriceType"/>
+            <xs:element name="city" type="NameType"/>
+            <xs:element name="imageUrl" type="UrlType"/>
+            <xs:element name="ownerName" type="NameType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdType" use="required"/>
+        <xs:attribute name="categoryRef" type="IdType" use="required"/>
+        <xs:attribute name="status" type="ItemStatusType" default="AVAILABLE"/>
+    </xs:complexType>
+
+    <xs:complexType name="RentalType">
+        <xs:sequence>
+            <xs:element name="renterName" type="NameType"/>
+            <xs:element name="startDate" type="xs:date"/>
+            <xs:element name="endDate" type="xs:date"/>
+            <xs:element name="actualReturnDate" type="xs:date" minOccurs="0"/>
+            <xs:element name="totalPrice" type="AmountType"/>
+            <xs:element name="depositAmount" type="AmountType"/>
+            <xs:element name="depositStatus" type="DepositStatusType"/>
+            <xs:element name="latePenalty" type="AmountType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdType" use="required"/>
+        <xs:attribute name="itemRef" type="IdType" use="required"/>
+        <xs:attribute name="status" type="RentalStatusType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ReviewType">
+        <xs:sequence>
+            <xs:element name="rating" type="RatingType"/>
+            <xs:element name="comment" type="CommentType" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="IdType" use="required"/>
+        <xs:attribute name="rentalRef" type="IdType" use="required"/>
+    </xs:complexType>
+
+    <!-- ===================== Élément racine + contraintes d'intégrité ===================== -->
+
+    <xs:element name="catalog">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="categories">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="category" type="CategoryType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="items">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="item" type="ItemType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="rentals" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="rental" type="RentalType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="reviews" minOccurs="0">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="review" type="ReviewType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="currency" type="CurrencyType" default="EUR"/>
+            <xs:attribute name="generatedAt" type="xs:dateTime"/>
+        </xs:complexType>
+
+        <!-- Clés primaires -->
+        <xs:key name="categoryKey">
+            <xs:selector xpath="categories/category"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="itemKey">
+            <xs:selector xpath="items/item"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="rentalKey">
+            <xs:selector xpath="rentals/rental"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- Unicité du nom de catégorie (UNIQUE en SQL) -->
+        <xs:unique name="categoryNameUnique">
+            <xs:selector xpath="categories/category"/>
+            <xs:field xpath="name"/>
+        </xs:unique>
+
+        <!-- Clés étrangères -->
+        <xs:keyref name="itemCategoryFk" refer="categoryKey">
+            <xs:selector xpath="items/item"/>
+            <xs:field xpath="@categoryRef"/>
+        </xs:keyref>
+        <xs:keyref name="rentalItemFk" refer="itemKey">
+            <xs:selector xpath="rentals/rental"/>
+            <xs:field xpath="@itemRef"/>
+        </xs:keyref>
+        <xs:keyref name="reviewRentalFk" refer="rentalKey">
+            <xs:selector xpath="reviews/review"/>
+            <xs:field xpath="@rentalRef"/>
+        </xs:keyref>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:d="http://rentit.com/ws/deposit">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <!-- Violation du XSD (énumération DepositActionType) : SOAP Fault de code Client -->
+      <d:EvaluateDepositRequest>
+         <d:itemId>1</d:itemId>
+         <d:days>3</d:days>
+         <d:action>VOLER</d:action>
+      </d:EvaluateDepositRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

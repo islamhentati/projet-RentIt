@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:v="http://rentit.com/ws/validation">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <v:ValidateRentalRequest>
+         <v:itemId>1</v:itemId>
+         <v:renterId>3</v:renterId>
+         <v:startDate>2027-03-10</v:startDate>
+         <v:endDate>2027-03-12</v:endDate>
+      </v:ValidateRentalRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

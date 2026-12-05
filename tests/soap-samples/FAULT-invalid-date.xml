@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:av="http://rentit.com/ws/availability">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <!-- Violation du XSD (xs:date) : SOAP Fault de code Client, générée par la validation automatique -->
+      <av:CheckAvailabilityRequest>
+         <av:itemId>1</av:itemId>
+         <av:startDate>pas-une-date</av:startDate>
+         <av:endDate>2027-03-12</av:endDate>
+      </av:CheckAvailabilityRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

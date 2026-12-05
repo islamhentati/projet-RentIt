@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://rentit.com/ws/deposit"
+           xmlns:tns="http://rentit.com/ws/deposit"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DaysType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AmountType">
+        <xs:restriction base="xs:double">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DepositActionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="COMPUTE"/>
+            <xs:enumeration value="HOLD"/>
+            <xs:enumeration value="RELEASE"/>
+            <xs:enumeration value="RETAIN"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DepositStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="HELD"/>
+            <xs:enumeration value="RELEASED"/>
+            <xs:enumeration value="RETAINED"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="EvaluateDepositRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="itemId" type="tns:IdType"/>
+                <xs:element name="days" type="tns:DaysType"/>
+                <xs:element name="action" type="tns:DepositActionType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="EvaluateDepositResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="depositAmount" type="tns:AmountType"/>
+                <xs:element name="depositStatus" type="tns:DepositStatusType"/>
+                <xs:element name="ruleApplied" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- POM agrégateur : permet d'ouvrir tout le projet dans IntelliJ et de construire les modules serveur.
+     (insurance-client n'y figure pas : son proxy est généré depuis le WSDL du service publié,
+      il se construit donc séparément, service démarré. Voir README.md) -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.rentit</groupId>
+    <artifactId>rentit-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>RentIt (agrégateur)</name>
+    <modules>
+        <module>backend</module>
+        <module>soap-jaxws/insurance-service</module>
+    </modules>
+</project>

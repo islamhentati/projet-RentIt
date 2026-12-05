@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:p="http://rentit.com/ws/pricing">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <p:CalculatePricingRequest>
+         <p:itemId>1</p:itemId>
+         <p:startDate>2027-03-10</p:startDate>
+         <p:endDate>2027-03-12</p:endDate>
+      </p:CalculatePricingRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

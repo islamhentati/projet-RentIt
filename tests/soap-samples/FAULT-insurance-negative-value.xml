@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ins="http://rentit.com/ws/insurance">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <!-- Valeur déclarée négative : InvalidInsuranceRequestFault (code INVALID_DECLARED_VALUE) -->
+      <ins:estimatePremium>
+         <declaredValue>-10.0</declaredValue>
+         <days>3</days>
+         <level>BASIC</level>
+      </ins:estimatePremium>
+   </soapenv:Body>
+</soapenv:Envelope>

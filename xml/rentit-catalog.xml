@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RentIt - Catalogue de démonstration (même jeu de données que sql/rentit.sql) -->
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="rentit-catalog.xsd" currency="EUR" generatedAt="2026-11-29T10:00:00">
+  <categories>
+    <category id="1">
+      <name>Électronique</name>
+      <description>Appareils photo, drones, consoles, projecteurs et audio</description>
+      <icon>camera</icon>
+    </category>
+    <category id="2">
+      <name>Sport</name>
+      <description>Vélos électriques, skis, kayaks, raquettes et fitness</description>
+      <icon>bike</icon>
+    </category>
+    <category id="3">
+      <name>Bricolage</name>
+      <description>Perceuses, ponceuses, échelles et outillage professionnel</description>
+      <icon>wrench</icon>
+    </category>
+    <category id="4">
+      <name>Maison</name>
+      <description>Nettoyeurs vapeur, robots de cuisine et mobilier événementiel</description>
+      <icon>home</icon>
+    </category>
+    <category id="5">
+      <name>Camping</name>
+      <description>Tentes familiales, sacs de couchage et réchauds</description>
+      <icon>tent</icon>
+    </category>
+    <category id="6">
+      <name>Loisirs</name>
+      <description>Jeux de société, guitares, télescopes et platines DJ</description>
+      <icon>gamepad-2</icon>
+    </category>
+  </categories>
+  <items>
+    <item id="1" categoryRef="1" status="AVAILABLE">
+      <title>Sony Alpha 7 IV + Objectif 24-70mm</title>
+      <description>Appareil photo hybride plein format idéal pour mariages, voyages et tournages 4K. Livré avec 2 batteries et carte SD 128 Go.</description>
+      <dailyPrice>38.00</dailyPrice>
+      <depositAmount>450.00</depositAmount>
+      <city>Paris</city>
+      <imageUrl>https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Sophie Martin</ownerName>
+    </item>
+    <item id="2" categoryRef="2" status="AVAILABLE">
+      <title>Vélo Électrique Urbain VanMoof</title>
+      <description>Autonomie 80 km, antivol intégré, idéal pour explorer la ville sans effort. Casque et chargeur inclus.</description>
+      <dailyPrice>24.00</dailyPrice>
+      <depositAmount>250.00</depositAmount>
+      <city>Lyon</city>
+      <imageUrl>https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Sophie Martin</ownerName>
+    </item>
+    <item id="3" categoryRef="3" status="AVAILABLE">
+      <title>Perceuse-Visseuse Sans Fil Bosch Pro</title>
+      <description>Coffret complet 18V avec 2 batteries, chargeur rapide et jeu de 40 forets bois/béton/métal.</description>
+      <dailyPrice>14.00</dailyPrice>
+      <depositAmount>80.00</depositAmount>
+      <city>Toulouse</city>
+      <imageUrl>https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Karim Benali</ownerName>
+    </item>
+    <item id="4" categoryRef="5" status="AVAILABLE">
+      <title>Tente Familiale 4 Places Quechua Air</title>
+      <description>Tente gonflable ultra-rapide à monter en 5 minutes, imperméable et spacieuse pour vos week-ends nature.</description>
+      <dailyPrice>22.00</dailyPrice>
+      <depositAmount>150.00</depositAmount>
+      <city>Aix-en-Provence</city>
+      <imageUrl>https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Claire Dubois</ownerName>
+    </item>
+    <item id="5" categoryRef="6" status="AVAILABLE">
+      <title>PlayStation 5 + 2 Manettes DualSense</title>
+      <description>Console PS5 édition standard avec 2 manettes sans fil et FIFA / Spider-Man pour vos soirées entre amis.</description>
+      <dailyPrice>19.00</dailyPrice>
+      <depositAmount>220.00</depositAmount>
+      <city>Paris</city>
+      <imageUrl>https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Karim Benali</ownerName>
+    </item>
+    <item id="6" categoryRef="4" status="AVAILABLE">
+      <title>Shampouineuse Kärcher Puzzi 8/1</title>
+      <description>Nettoyeur injecteur-extracteur professionnel pour canapés, tapis et sièges de voiture. Produit fourni.</description>
+      <dailyPrice>25.00</dailyPrice>
+      <depositAmount>140.00</depositAmount>
+      <city>Lyon</city>
+      <imageUrl>https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Claire Dubois</ownerName>
+    </item>
+    <item id="7" categoryRef="1" status="AVAILABLE">
+      <title>Drone DJI Mini 4 Pro Fly More</title>
+      <description>Drone compact &lt;250g avec caméra 4K HDR, 3 batteries, radiocommande avec écran et sac de transport.</description>
+      <dailyPrice>32.00</dailyPrice>
+      <depositAmount>350.00</depositAmount>
+      <city>Paris</city>
+      <imageUrl>https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Sophie Martin</ownerName>
+    </item>
+    <item id="8" categoryRef="2" status="AVAILABLE">
+      <title>Paddle Gonflable Stand-Up 10'6</title>
+      <description>Planche stable avec pagaie aluminium réglable, pompe double action et sac à dos étanche.</description>
+      <dailyPrice>20.00</dailyPrice>
+      <depositAmount>120.00</depositAmount>
+      <city>Aix-en-Provence</city>
+      <imageUrl>https://images.unsplash.com/photo-1526188717906-ab4a2f949f48?auto=format&amp;fit=crop&amp;w=800&amp;q=80</imageUrl>
+      <ownerName>Claire Dubois</ownerName>
+    </item>
+  </items>
+  <rentals>
+    <rental id="1" itemRef="1" status="COMPLETED">
+      <renterName>Karim Benali</renterName>
+      <startDate>2026-10-10</startDate>
+      <endDate>2026-10-13</endDate>
+      <actualReturnDate>2026-10-13</actualReturnDate>
+      <totalPrice>167.20</totalPrice>
+      <depositAmount>450.00</depositAmount>
+      <depositStatus>RELEASED</depositStatus>
+      <latePenalty>0.00</latePenalty>
+    </rental>
+    <rental id="2" itemRef="2" status="COMPLETED">
+      <renterName>Claire Dubois</renterName>
+      <startDate>2026-11-01</startDate>
+      <endDate>2026-11-04</endDate>
+      <actualReturnDate>2026-11-05</actualReturnDate>
+      <totalPrice>105.60</totalPrice>
+      <depositAmount>250.00</depositAmount>
+      <depositStatus>RETAINED</depositStatus>
+      <latePenalty>36.00</latePenalty>
+    </rental>
+    <rental id="3" itemRef="3" status="ACCEPTED">
+      <renterName>Sophie Martin</renterName>
+      <startDate>2026-12-05</startDate>
+      <endDate>2026-12-07</endDate>
+      <totalPrice>46.20</totalPrice>
+      <depositAmount>80.00</depositAmount>
+      <depositStatus>HELD</depositStatus>
+      <latePenalty>0.00</latePenalty>
+    </rental>
+  </rentals>
+  <reviews>
+    <review id="1" rentalRef="1">
+      <rating>5</rating>
+      <comment>Matériel impeccable, batteries chargées et Sophie est très ponctuelle !</comment>
+    </review>
+    <review id="2" rentalRef="2">
+      <rating>5</rating>
+      <comment>Vélo très agréable pour visiter Lyon, autonomie parfaite.</comment>
+    </review>
+  </reviews>
+</catalog>

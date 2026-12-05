@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://rentit.com/ws/availability"
+           xmlns:tns="http://rentit.com/ws/availability"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CheckAvailabilityRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="itemId" type="tns:IdType"/>
+                <xs:element name="startDate" type="xs:date"/>
+                <xs:element name="endDate" type="xs:date"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CheckAvailabilityResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="available" type="xs:boolean"/>
+                <xs:element name="message" type="xs:string"/>
+                <xs:element name="conflictingPeriods" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

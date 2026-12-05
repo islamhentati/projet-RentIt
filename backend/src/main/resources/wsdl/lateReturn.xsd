@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://rentit.com/ws/lateReturn"
+           xmlns:tns="http://rentit.com/ws/lateReturn"
+           elementFormDefault="qualified">
+
+    <xs:simpleType name="IdType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="LateDaysType">
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AmountType">
+        <xs:restriction base="xs:double">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CalculateLateReturnRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="rentalId" type="tns:IdType"/>
+                <xs:element name="actualReturnDate" type="xs:date"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CalculateLateReturnResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="lateDays" type="tns:LateDaysType"/>
+                <xs:element name="dailyPenaltyRate" type="tns:AmountType"/>
+                <xs:element name="penaltyAmount" type="tns:AmountType"/>
+                <xs:element name="onTime" type="xs:boolean"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

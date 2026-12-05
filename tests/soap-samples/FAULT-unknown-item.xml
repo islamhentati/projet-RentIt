@@ -1,0 +1,11 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:p="http://rentit.com/ws/pricing">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <!-- Message valide mais objet inexistant : SOAP Fault métier « Objet introuvable » -->
+      <p:CalculatePricingRequest>
+         <p:itemId>999999</p:itemId>
+         <p:startDate>2027-03-10</p:startDate>
+         <p:endDate>2027-03-12</p:endDate>
+      </p:CalculatePricingRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

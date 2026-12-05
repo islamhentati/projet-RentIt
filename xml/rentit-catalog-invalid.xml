@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Document volontairement INVALIDE (bien formé, mais viole le schéma) pour la démonstration de validation XSD -->
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="rentit-catalog.xsd" currency="euro">
+  <categories>
+    <category id="1"><name>Sport</name></category>
+    <category id="2"><name>Sport</name></category>            <!-- (1) nom de catégorie en double : xs:unique -->
+  </categories>
+  <items>
+    <item id="1" categoryRef="1" status="BROKEN">             <!-- (2) statut hors énumération -->
+      <title>Vélo</title>
+      <description>Un vélo</description>
+      <dailyPrice>-5.00</dailyPrice>                           <!-- (3) prix négatif : minExclusive=0 -->
+      <depositAmount>50.00</depositAmount>
+      <city>Lyon</city>
+      <imageUrl>https://exemple.org/velo.png</imageUrl>
+      <ownerName>Sophie Martin</ownerName>
+    </item>
+    <item id="2" categoryRef="99" status="AVAILABLE">          <!-- (4) catégorie inexistante : xs:keyref -->
+      <description>Sans titre</description>                    <!-- (5) élément <title> manquant -->
+      <dailyPrice>10.00</dailyPrice>
+      <depositAmount>20.00</depositAmount>
+      <city>Paris</city>
+      <imageUrl>https://exemple.org/x.png</imageUrl>
+      <ownerName>Karim Benali</ownerName>
+    </item>
+  </items>
+  <rentals>
+    <rental id="1" itemRef="1" status="COMPLETED">
+      <renterName>Claire Dubois</renterName>
+      <startDate>10/10/2026</startDate>                        <!-- (6) date au mauvais format : xs:date -->
+      <endDate>2026-10-13</endDate>
+      <totalPrice>125.40</totalPrice>
+      <depositAmount>450.00</depositAmount>
+      <depositStatus>RELEASED</depositStatus>
+      <latePenalty>0.00</latePenalty>
+    </rental>
+  </rentals>
+  <reviews>
+    <review id="1" rentalRef="1"><rating>7</rating></review>   <!-- (7) note hors de [1..5] -->
+  </reviews>
+</catalog>

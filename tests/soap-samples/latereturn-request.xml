@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:l="http://rentit.com/ws/lateReturn">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <l:CalculateLateReturnRequest>
+         <l:rentalId>2</l:rentalId>
+         <l:actualReturnDate>2026-11-05</l:actualReturnDate>
+      </l:CalculateLateReturnRequest>
+   </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:av="http://rentit.com/ws/availability">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <av:CheckAvailabilityRequest>
+         <av:itemId>1</av:itemId>
+         <av:startDate>2027-03-10</av:startDate>
+         <av:endDate>2027-03-12</av:endDate>
+      </av:CheckAvailabilityRequest>
+   </soapenv:Body>
+</soapenv:Envelope>
